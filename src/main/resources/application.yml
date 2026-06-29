@@ -21,3 +21,8 @@ jwt:
   secret: "baribari-secret-key-must-be-at-least-32-bytes-long!!"
   access-token-expiry-minutes: 15
   refresh-token-expiry-days: 7
+
+apple:
+  jwks-url: https://appleid.apple.com/auth/keys
+  issuer: https://appleid.apple.com
+  audience: com.twin.baribari
