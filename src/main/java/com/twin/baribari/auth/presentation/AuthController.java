@@ -8,6 +8,7 @@ import com.twin.baribari.global.presentation.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,8 +34,8 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout() {
-        // TODO: SecurityContext에서 memberId 추출 (JWT Filter 구현 후)
-        return ResponseEntity.ok(ApiResponse.of(null));
+    public ResponseEntity<ApiResponse<Void>> logout(@AuthenticationPrincipal final Long memberId) {
+        authApplicationService.logout(memberId);
+        return ResponseEntity.noContent().build();
     }
 }
