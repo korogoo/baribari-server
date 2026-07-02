@@ -36,11 +36,11 @@ class MemberServiceTest {
         void 이미_가입된_회원이면_기존_회원을_반환한다() {
             // given
             final Member existing = MemberFixture.domain(1L);
-            given(memberRepository.findBySocialId(existing.getSocialId()))
-                .willReturn(Optional.of(existing));
+            given(memberRepository.findIdBySocialId(existing.getSocialId()))
+                .willReturn(Optional.of(existing.getId()));
 
             // when
-            final Member result = memberService.findBySocialIdOrRegister(
+            final long memberId = memberService.findIdBySocialIdOrRegister(
                 existing.getSocialId(),
                 existing.getName(),
                 existing.getEmail(),
@@ -48,7 +48,7 @@ class MemberServiceTest {
             );
 
             // then
-            assertThat(result.getId()).isEqualTo(existing.getId());
+            assertThat(memberId).isEqualTo(existing.getId());
 
             verify(memberRepository, never()).save(any());
         }
@@ -57,13 +57,13 @@ class MemberServiceTest {
         void 처음_로그인한_회원이면_신규_생성_후_반환한다() {
             // given
             final Member created = MemberFixture.domain(2L);
-            given(memberRepository.findBySocialId(created.getSocialId()))
+            given(memberRepository.findIdBySocialId(created.getSocialId()))
                 .willReturn(Optional.empty());
             given(memberRepository.save(any()))
                 .willReturn(created);
 
             // when
-            final Member result = memberService.findBySocialIdOrRegister(
+            final long memberId = memberService.findIdBySocialIdOrRegister(
                 created.getSocialId(),
                 created.getName(),
                 created.getEmail(),
@@ -71,7 +71,7 @@ class MemberServiceTest {
             );
 
             // then
-            assertThat(result.getId()).isEqualTo(created.getId());
+            assertThat(memberId).isEqualTo(created.getId());
 
             final ArgumentCaptor<Member> captor = ArgumentCaptor.forClass(Member.class);
             verify(memberRepository).save(captor.capture());
