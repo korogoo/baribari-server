@@ -44,30 +44,28 @@ class MemberRepositoryImplTest {
 
     @Nested
     @DisplayName("socialId로 회원을 조회한다")
-    class FindBySocialId {
+    class FindIdBySocialId {
 
         @Test
         void 저장된_회원이_있으면_반환한다() {
             // given
             final Member domain = MemberFixture.domainForSave();
-            memberRepository.save(domain);
+            final Member saved = memberRepository.save(domain);
 
             // when
-            final Optional<Member> result = memberRepository.findBySocialId(domain.getSocialId());
+            final Long memberId = memberRepository.findIdBySocialId(domain.getSocialId()).get();
 
             // then
-            assertThat(result).isPresent();
-            assertThat(result.get().getSocialId()).isEqualTo(domain.getSocialId());
-            assertThat(result.get().getName()).isEqualTo(domain.getName());
+            assertThat(memberId).isEqualTo(saved.getId());
         }
 
         @Test
         void 저장된_회원이_없으면_빈값을_반환한다() {
             // when
-            final Optional<Member> result = memberRepository.findBySocialId("존재하지_않는_socialId");
+            final Optional<Long> memberId = memberRepository.findIdBySocialId("존재하지_않는_socialId");
 
             // then
-            assertThat(result).isEmpty();
+            assertThat(memberId).isEmpty();
         }
     }
 }

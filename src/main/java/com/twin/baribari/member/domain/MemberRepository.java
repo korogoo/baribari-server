@@ -6,5 +6,5 @@ public interface MemberRepository {
 
     Member save(Member member);
 
-    Optional<Member> findBySocialId(String socialId);
+    Optional<Long> findIdBySocialId(String socialId);
 }
