@@ -22,8 +22,7 @@ public class MemberRepositoryImpl implements MemberRepository {
     }
 
     @Override
-    public Optional<Member> findBySocialId(final String socialId) {
-        return memberJpaRepository.findBySocialId(socialId)
-            .map(mapper::toDomain);
+    public Optional<Long> findIdBySocialId(final String socialId) {
+        return memberJpaRepository.findIdBySocialId(socialId);
     }
 }

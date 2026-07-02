@@ -14,20 +14,21 @@ public class MemberService {
     private final MemberRepository memberRepository;
 
     @Transactional
-    public Member findBySocialIdOrRegister(
+    public long findIdBySocialIdOrRegister(
         final String socialId,
         final String name,
         final String email,
         final LoginProvider loginProvider
     ) {
-        return memberRepository.findBySocialId(socialId)
+        return memberRepository.findIdBySocialId(socialId)
             .orElseGet(() -> memberRepository.save(
-                new Member(
-                    name,
-                    email,
-                    loginProvider,
-                    socialId
-                )
-            ));
+                    new Member(
+                        name,
+                        email,
+                        loginProvider,
+                        socialId
+                    ))
+                .getId()
+            );
     }
 }

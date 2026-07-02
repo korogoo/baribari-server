@@ -22,15 +22,15 @@ public class AuthApplicationService {
     public TokenResponse login(final String identityToken, final String fullName) {
         final SocialProfile profile = socialTokenValidator.validate(identityToken);
 
-        final Member member = memberService.findBySocialIdOrRegister(
+        final long memberId = memberService.findIdBySocialIdOrRegister(
             profile.socialId(),
             fullName,
             profile.email(),
             LoginProvider.APPLE
         );
 
-        final String accessToken = authService.issueAccessToken(member.getId());
-        final String refreshToken = authService.issueRefreshToken(member.getId());
+        final String accessToken = authService.issueAccessToken(memberId);
+        final String refreshToken = authService.issueRefreshToken(memberId);
         return new TokenResponse(accessToken, refreshToken);
     }
 
